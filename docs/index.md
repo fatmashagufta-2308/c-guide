@@ -2,7 +2,7 @@
 
 ![ACM BPDC Chapter](images/acm-logo.png){ .title-logo }
 
-# CS U111 — C Programming Guide
+# C Programming - ACM Learn
 
 </div>
 

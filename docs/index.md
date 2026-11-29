@@ -1,4 +1,10 @@
+<div class="title-row" markdown>
+
+![ACM BPDC Chapter](images/acm-logo.png){ .title-logo }
+
 # CS U111 — C Programming Guide
+
+</div>
 
 ## 1. Basic C program, input, output, and debugging
 
@@ -20,7 +26,7 @@ int main(void)
 }
 ```
 
-### Explaination
+### Explanation
 
 - `#include <stdio.h>` provides standard input/output functions.
 - `main()` is where program execution begins.
@@ -52,8 +58,6 @@ scanf("%d", age);
 
 **ANSWER:** `scanf("%d", &age);`
 **EXPLAINATION** `scanf()` needs the address of the variable so that it knows where to store the input.
-
----
 
 ## 2. Selection statements 
 
@@ -97,8 +101,6 @@ switch (choice) {
         > used in for, while, do-while and switch statements
 -- `continue`: skips over rest of the statements and continues with the next loop condition.
         > used in for, while and do-while loops only.
-
----
 
 ## 3. Iteration Statements
 
@@ -153,6 +155,7 @@ while (number != 0) {
 ### Which loop should they choose?
 
 All loops are fundamentally the same and can be converted into one another. A little trick to choose:
+
 - `for`: useful when the number of repetitions or loop range is known.
 - `while`: useful when repetition depends on a condition and the number of iterations is not known in advance.
 - `do...while`: useful when the body must run at least once, such as a menu prompt.
@@ -162,7 +165,6 @@ All loops are fundamentally the same and can be converted into one another. A li
 |    `while`   |                       Before the body                             |          0         |
 | `do...while` |                       After the body                              |          1         |
 |     `for`    | Before each iteration, after initialisation/update as appropriate |          0         |
-
 
 ### Nested loops
 
@@ -180,6 +182,7 @@ for (int row = 1; row <= 3; row++) {
 The inner loop completes all four iterations for every outer-loop iteration.
 
 ## 4. Operators
+
 Operators tell C what to do.
 
 ### Arithmetic operators and integer division
@@ -227,7 +230,6 @@ Two types:
 
 Prefix and postfix both change the variable by one. The difference matters when the increment/decreament expression is part of a larger expression: prefix changes first and then produces the new value; postfix produces the old value and then changes the variable.
 
-
 ### Common lab mistakes
 
 - Using `=` instead of `==` in a comparison.
@@ -235,8 +237,6 @@ Prefix and postfix both change the variable by one. The difference matters when 
 - Using `i <= size` when valid indices or loop values stop at `size - 1`.
 - Accidentally putting a semicolon immediately after `if`, `while`, or `for`.
 - Forgetting that `do...while` ends with a semicolon.
-
----
 
 ## 5. Arrays
 
@@ -384,9 +384,7 @@ char word[] = "Hello";
 
 Conceptually, the array contains:
 
-| Index | 0 | 1 | 2 | 3 | 4 |   5  |
-|---|---|---|---|---|---|---|------|
-| Value | H | e | l | l | o | `\0` |
+![Array of characters: index 0-5 holds H, e, l, l, o, \0](images/char-array-table.png){ .array-figure }
 
 There are five visible characters, but six array positions including the terminator.
 (character - 'a', string - "a")
@@ -418,7 +416,6 @@ Common string functions from `<string.h>`:
 > `strcat(dest, src)` - appends a string; destination must have enough space.
 > `strcmp(a, b)` - returns `0` when the strings are equal, +ive when a > b, -ive when a < b
 
-
 ### Character functions
 
 Common string functions from `ctype.h`:
@@ -431,16 +428,14 @@ Common string functions from `ctype.h`:
 > `toupper(c)` - converts to uppercase
 > `tolower(c)` - converts to lowercase
 
----
-
 ## 7. User defined Functions
 
 A function is a named block of code designed to perform a task. Functions make programs easier to organise, reuse, read, test, and debug. `main()` is also a function.
 A function has three important parts:
+
 1. **Declaration / prototype:** tells the compiler the function's name, return type, and parameters.
 2. **Definition:** contains the actual function body.
 3. **Call:** transfers control to the function to perform its task.
-
 
 ### Functions: turn a repeated task into a function
 
@@ -505,8 +500,6 @@ When an array is passed to a function, the function can modify the original arra
 - A local variable is declared inside a function or block and is usable within that scope.
 - A global variable is declared outside functions and can be accessed by functions after its declaration, subject to scope rules.
 - If a local variable and a global variable have the same name, the nearer local declaration hides the global one within that scope.
-
----
 
 ## 8. Structures
 
@@ -578,10 +571,7 @@ struct student *p = &classList[0];
 printf("%s\n", p->name);
 ```
 
-
 **Practical cue:** If a question asks you to store several records, think about an array of structures. If it asks you to repeat a calculation or task, think about a function.
-
----
 
 ## 9. Pointers 
 
@@ -629,7 +619,6 @@ After *p = 50:
 
 x: [50]  <--- p still stores the address of x
     p
-
 
 ### `&` versus `*`
 
@@ -682,6 +671,7 @@ int main(void)
 ```
 
 **Walk through the call:**
+
 1. `swap(&x, &y)` passes the addresses of the original variables.
 2. The pointer parameters receive those addresses.
 3. Dereferencing the pointers accesses the original values.
@@ -726,9 +716,6 @@ int *p;
 ```
 
 **Answer:** `p` has not been initialised to point to valid memory. Dereferencing it is invalid. A pointer must be assigned a valid target address before use.
-
-
----
 
 ## 10. Dynamic memory allocation 
 
@@ -830,9 +817,6 @@ if (stemp != NULL) {
 
 - **Memory leak:** allocated memory is not released when it is no longer needed.
 - **Dangling pointer:** a pointer is used after the memory it refers to has been freed or is no longer valid.
-
-
----
 
 ## 11. File management 
 
@@ -989,8 +973,6 @@ fclose(fp);
 - Did you check the return value when reading records?
 - Did you close the file?
 
----
-
 ## 12. Recursion 
 
 Recursion is when a function calls itself to solve a smaller version of the same problem.
@@ -1057,8 +1039,6 @@ void Down(int n)
 
 **Answer:** 3 2 1
 
----
-
 ## 13. Quick lab Linux commands
 
 - mkdir <directory_name> : Make a new directory
@@ -1071,4 +1051,4 @@ void Down(int n)
     To Exit file editor:
     -> Ctrl + X
 - cc <file_name>.c : To compile; by default, this creates an executable named `a.out`
-- a.out : To execute the compiled program 
+- a.out : To execute the compiled program

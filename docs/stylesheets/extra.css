@@ -1,0 +1,116 @@
+/* ---------- Colors: true black text, ACM blue accents ---------- */
+[data-md-color-scheme="default"] {
+  --md-typeset-color: #000;
+  --md-default-fg-color: #000;
+  --md-default-fg-color--light: #111;
+  --md-primary-fg-color: #0085CA;
+}
+[data-md-color-scheme="slate"] {
+  --md-typeset-color: #f2f2f2;
+  --md-primary-fg-color: #0085CA;
+}
+
+/* ---------- Spacing (tweak the numbers to taste) ---------- */
+.md-typeset {
+  line-height: 1.75;
+}
+.md-typeset h1 {
+  color: inherit;
+  font-weight: 700;
+  margin: 0 0 1.5em;
+}
+.md-typeset h2 {
+  color: inherit;
+  font-weight: 700;
+  margin: 2.8em 0 1.3em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid #0085CA;
+}
+.md-typeset h3 {
+  color: inherit;
+  font-weight: 700;
+  margin: 2.2em 0 1.1em;
+}
+.md-typeset h4 {
+  color: inherit;
+  font-weight: 700;
+  margin: 1.8em 0 0.9em;
+}
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin: 1.1em 0;
+}
+.md-typeset li {
+  margin-bottom: 0.5em;
+}
+.md-typeset pre,
+.md-typeset .highlight {
+  margin: 1.3em 0 1.8em;
+}
+
+/* ---------- Tables ---------- */
+.md-typeset__table {
+  display: block;
+  width: 100%;
+}
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  margin: 1.5em 0 2em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.md-typeset table:not([class]) th {
+  background: #0085CA;
+  color: #fff;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.8em 1em;
+}
+.md-typeset table:not([class]) td {
+  padding: 0.8em 1em;
+  vertical-align: top;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+/* ---------- Images ---------- */
+.md-typeset img {
+  display: block;
+  margin: 1.5em auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* ---------- Title row with chapter logo ---------- */
+.title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 1.5em;
+}
+.title-row h1 {
+  margin: 0;
+}
+.title-row p {
+  margin: 0;
+}
+.md-typeset .title-row img.title-logo {
+  display: block;
+  margin: 0;
+  width: 88px;
+  height: auto;
+  border-radius: 0;
+}
+
+/* ---------- Array diagram ---------- */
+.md-typeset img.array-figure {
+  max-width: 640px;
+  width: 100%;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}

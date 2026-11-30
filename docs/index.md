@@ -45,9 +45,10 @@ int main(void)
 |   Double   | `double x;` |   `%lf` |   `%f`   | More precision for floating-point values |
 
 Another data type:
-`void` - No value / no return value 
----> `void display(void)`  
----> Not a variable type you can use
+
+- `void` - No value / no return value
+    - `void display(void)`
+    - Not a variable type you can use
 
 ### QUESTION: Find the error
 
@@ -57,7 +58,8 @@ scanf("%d", age);
 ```
 
 **ANSWER:** `scanf("%d", &age);`
-**EXPLAINATION** `scanf()` needs the address of the variable so that it knows where to store the input.
+
+**EXPLANATION:** `scanf()` needs the address of the variable so that it knows where to store the input.
 
 ## 2. Selection statements 
 
@@ -96,11 +98,13 @@ switch (choice) {
         printf("Invalid choice\n");
 }
 ```
+
 **Special keywords**
--- `break`: terminates the loop (all statements remaining in the loop are not executed. Control shifts to the statement immediately after the looping statement block)
-        > used in for, while, do-while and switch statements
--- `continue`: skips over rest of the statements and continues with the next loop condition.
-        > used in for, while and do-while loops only.
+
+- `break`: terminates the loop (all statements remaining in the loop are not executed. Control shifts to the statement immediately after the looping statement block).
+    - Used in `for`, `while`, `do-while` and `switch` statements.
+- `continue`: skips over the rest of the statements and continues with the next loop condition.
+    - Used in `for`, `while` and `do-while` loops only.
 
 ## 3. Iteration Statements
 
@@ -221,14 +225,15 @@ Logical operators combine or reverse conditions:
 
 ### Increment/Decrement
 
-++ : increases value by 1
--- : decreases value by 1
+- `++` : increases value by 1
+- `--` : decreases value by 1
 
 Two types:
---> Prefix (++m/ --m)
---> Postfix (m++/ m--)
 
-Prefix and postfix both change the variable by one. The difference matters when the increment/decreament expression is part of a larger expression: prefix changes first and then produces the new value; postfix produces the old value and then changes the variable.
+- Prefix (`++m` / `--m`)
+- Postfix (`m++` / `m--`)
+
+Prefix and postfix both change the variable by one. The difference matters when the increment/decrement expression is part of a larger expression: prefix changes first and then produces the new value; postfix produces the old value and then changes the variable.
 
 ### Common lab mistakes
 
@@ -411,23 +416,21 @@ If `fgets()` follows a `scanf()` call, the newline left in the input buffer may 
 
 Common string functions from `<string.h>`:
 
-> `strlen(s)` - number of characters before `'\0'`.
-> `strcpy(dest, src)` - copies a string; destination must have enough space.
-> `strcat(dest, src)` - appends a string; destination must have enough space.
-> `strcmp(a, b)` - returns `0` when the strings are equal, +ive when a > b, -ive when a < b
-
+- `strlen(s)` - number of characters before `'\0'`.
+- `strcpy(dest, src)` - copies a string; destination must have enough space.
+- `strcat(dest, src)` - appends a string; destination must have enough space.
+- `strcmp(a, b)` - returns `0` when the strings are equal, +ive when a > b, -ive when a < b
 ### Character functions
 
 Common string functions from `ctype.h`:
 
-> `islower(c)` - checks if lowercase letter
-> `isupper(c)` - checks if uppercase letter
-> `isdigit(c)` - checks if decimal digit 
-> `isspace(c)` - checks if space
-> `isalpha(c)` - checks if alphabetic
-> `toupper(c)` - converts to uppercase
-> `tolower(c)` - converts to lowercase
-
+- `islower(c)` - checks if lowercase letter
+- `isupper(c)` - checks if uppercase letter
+- `isdigit(c)` - checks if decimal digit
+- `isspace(c)` - checks if space
+- `isalpha(c)` - checks if alphabetic
+- `toupper(c)` - converts to uppercase
+- `tolower(c)` - converts to lowercase
 ## 7. User defined Functions
 
 A function is a named block of code designed to perform a task. Functions make programs easier to organise, reuse, read, test, and debug. `main()` is also a function.
@@ -612,13 +615,17 @@ int main(void)
 
 A simple memory diagram:
 
+```text
 x: [10]  <--- p stores the address of x
     p
+```
 
-After *p = 50:
+After `*p = 50`:
 
+```text
 x: [50]  <--- p still stores the address of x
     p
+```
 
 ### `&` versus `*`
 
@@ -737,6 +744,7 @@ Include `<stdlib.h>`.
 There are two sections of your computer's RAM that your program uses to store data
 
 **Stack:** A common area for function calls and local variables. Storage is managed automatically, and local variables generally stop being valid when their function or block ends.
+
 **Heap:** A common area used for dynamic memory allocation. The program requests memory using functions such as `malloc()` and releases it using `free()`. The allocated memory does not automatically get freed just because the function that requested it ends.
 
 ### Demonstrate a dynamic array
@@ -1041,14 +1049,11 @@ void Down(int n)
 
 ## 13. Quick lab Linux commands
 
-- mkdir <directory_name> : Make a new directory
-- cd <directory_name> : Change directory
-- nano <file_name>.c : Make a new c file/ edit a existing c file
-    To edit file:
-    -> Ctrl + O : Edit File name and press Y 
-    To save file:
-    -> Ctrl + O + Enter
-    To Exit file editor:
-    -> Ctrl + X
-- cc <file_name>.c : To compile; by default, this creates an executable named `a.out`
-- a.out : To execute the compiled program
+- `mkdir <directory_name>` : Make a new directory
+- `cd <directory_name>` : Change directory
+- `nano <file_name>.c` : Make a new C file / edit an existing C file
+    - To edit file: `Ctrl + O` : Edit file name and press `Y`
+    - To save file: `Ctrl + O`, then `Enter`
+    - To exit file editor: `Ctrl + X`
+- `cc <file_name>.c` : To compile; by default, this creates an executable named `a.out`
+- `./a.out` : To execute the compiled program

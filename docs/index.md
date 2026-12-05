@@ -352,7 +352,6 @@ else
 
 ```c
 #include <stdio.h>
-#include <math.h>
 int main(){
     int a[8]={5,9,1,7,8,-2,24,2}, i, j, imin, len=8, temp;
     for (i=0; i<len; i++){
